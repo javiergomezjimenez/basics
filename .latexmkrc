@@ -1,51 +1,51 @@
 # ============================================================
-#  latexmk - configuración GLOBAL
+#  latexmk - GLOBAL configuration
 # ============================================================
-# Aquí van SOLO los valores comunes a todos los proyectos.
-# Cada proyecto puede sobrescribirlos en su propio .latexmkrc:
-# latexmk lee ~/.latexmkrc primero y <proyecto>/.latexmkrc después.
+# Only values shared by every project belong here.
+# Each project can override them in its own .latexmkrc:
+# latexmk reads ~/.latexmkrc first and <project>/.latexmkrc afterwards.
 
 $pdf_mode = 1;
 $out_dir  = 'build';
 
-# Motor por defecto: xelatex.
+# Default engine: xelatex.
 $pdflatex = 'xelatex -synctex=1 -interaction=nonstopmode -file-line-error %O %S';
 
 $force_mode = 1;
 
-# --- Bibliografía ---
-# NO se fija $bibtex a propósito: así latexmk elige solo:
-#   - biber  si el documento genera <base>.bcf (biblatex)
-#   - bibtex si no (natbib / \bibliography clásico)
-# Solo damos prioridad al biber local si existe, porque el de
-# TeX Live 2025 está roto en macOS 27 (cambio de sintaxis de lipo).
+# --- Bibliography ---
+# $bibtex is intentionally not set, so latexmk chooses on its own:
+#   - biber  if the document produces <base>.bcf (biblatex)
+#   - bibtex otherwise (natbib / classic \bibliography)
+# We only give the local biber priority if it exists, because the
+# TeX Live 2025 one is broken on macOS 27 (lipo syntax change).
 if (-x "$ENV{HOME}/.local/bin/biber") {
     $biber = "$ENV{HOME}/.local/bin/biber %O %S";
 }
 
-# No cambiar de directorio a build/ al ejecutar bibtex.
-# Con -outdir, latexmk añade la carpeta del proyecto a BIBINPUTS para que
-# bibtex encuentre los .bib, pero kpathsea parte esa variable por comas:
-# si la ruta del proyecto contiene una coma (p. ej. "(Q1, Renewable Energy)")
-# la búsqueda falla. Ejecutando bibtex desde la raíz del proyecto se evita.
-# Nota: si algún proyecto usara \include + bibtex, habría que revisar esto,
-# porque bibtex no encontraría los .aux secundarios. Ninguno lo usa hoy.
+# Do not change directory into build/ when running bibtex.
+# With -outdir, latexmk adds the project folder to BIBINPUTS so
+# bibtex can find the .bib files, but kpathsea splits that variable on commas:
+# if the project path contains a comma (e.g. "(Q1, Renewable Energy)")
+# the lookup fails. Running bibtex from the project root avoids this.
+# Note: if a project ever used \include + bibtex, this would need revisiting,
+# because bibtex would not find the secondary .aux files. None do today.
 $bibtex_fudge = 0;
 
-# --- Estructura de build/ ---
-# Crea en build/ la misma jerarquía de carpetas que en el proyecto,
-# para que los \include de subcarpetas encuentren su salida.
+# --- build/ structure ---
+# Recreate the project folder hierarchy inside build/
+# so \include files in subfolders find their output.
 sub create_build_dirs {
     my $out = $out_dir || 'build';
     system("find . -type d ! -path './$out*' ! -path './.git*' -exec mkdir -p '$out/{}' \\; 2>/dev/null");
 }
 create_build_dirs();
 
-# --- Limpieza automática ---
-# $success_cmd se ejecuta SOLO cuando latexmk ha terminado correctamente
-# TODAS las pasadas (latex, bibtex/biber, makeindex...). Si algo falla,
-# no se limpia nada y puedes inspeccionar los .log/.blg.
-# Conserva el PDF y el synctex; borra el resto de intermedios.
+# --- Automatic cleanup ---
+# $success_cmd runs ONLY when latexmk has completed every pass
+# successfully (latex, bibtex/biber, makeindex...). If anything fails,
+# nothing is cleaned and you can inspect the .log/.blg files.
+# Keeps the PDF and synctex; deletes the remaining intermediates.
 {
     my $out = $out_dir || 'build';
     $success_cmd = "find '$out' -type f ! -name '*.pdf' ! -name '*.synctex.gz' -delete 2>/dev/null; find '$out' -mindepth 1 -type d -empty -delete 2>/dev/null; true";
