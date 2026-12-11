@@ -117,14 +117,6 @@ Caveats:
 - No secrets are stored in this repository. Use environment variables
   (`{env:VARIABLE}`) for credentials.
 
-## Security
-
-- `zed/settings.json` sets `agent.tool_permissions.default` to `"deny"` and
-  `session.trust_all_worktrees` to `false`: Zed's native agent is fully locked
-  down. These settings only apply to Zed's native agent, not to external agents
-  (OpenCode, Claude Code, Codex), which enforce their own permissions.
-- Review these values before reusing this configuration.
-
 ## License
 
 MIT. See [LICENSE](LICENSE).
