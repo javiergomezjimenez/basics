@@ -132,18 +132,7 @@
 		"show_turn_stats": true,
 		"single_file_review": false,
 		"tool_permissions": {
-			"default": "allow",
-			"tools": {
-				"terminal": {
-					"default": "allow",
-				},
-				"save_file": {
-					"default": "allow",
-				},
-				"create_directory": {
-					"default": "allow",
-				},
-			},
+			"default": "deny",
 		},
 		"dock": "left",
 		"favorite_models": [],
@@ -154,7 +143,7 @@
 		"metrics": false,
 	},
 	"session": {
-		"trust_all_worktrees": true,
+		"trust_all_worktrees": false,
 	},
 	"base_keymap": "VSCode",
 	"status_bar": {
@@ -299,7 +288,7 @@
 			"type": "registry",
 			"default_config_options": {
 				"effort": "default",
-				"mode": "plan",
+				"mode": "build",
 				"model": "opencode/deepseek-v4.1-flash-free",
 			},
 			"favorite_config_option_values": {
