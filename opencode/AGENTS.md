@@ -14,3 +14,23 @@ If there is no `.codegraph/` directory, skip CodeGraph entirely — indexing is 
 Commit every change, including documentation and configuration. Stage only the
 files you changed, and commit with a short message in the imperative mood using
 `-m` (never open an editor). Do not push unless the user asks.
+
+## Writing
+
+- One paragraph per line. A blank line always ends a paragraph, so text wrapped
+  with blank lines between its lines renders as one paragraph per line. Do not
+  create that defect.
+- If a paragraph is hard-wrapped, every line of it stays in the same block: no
+  blank line inside. The safe form is one long line per paragraph.
+- Read a document rendered before committing it, not only as source.
+
+## Images in READMEs
+
+- A repository that is not a vault keeps README images in `.github/assets/`.
+- A vault (a directory with `.obsidian/`) keeps them in `assets/` at the root:
+  Obsidian ignores dot-folders, so an image under `.github/` would not render
+  there.
+- Reference an image with a relative path. Never use a raw GitHub URL: it fails
+  on private repositories and pins a branch.
+- Other assets (diagrams, fixtures, data) are not README images and may live
+  where the code uses them.
