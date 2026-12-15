@@ -77,7 +77,11 @@
 		"tree_view": true,
 	},
 	"git": {
-		"diff_base": "head",
+		"auto_fetch": {
+   "enabled": true
+  },
+  "date_format": "locale",
+  "diff_base": "head",
 		"inline_blame": {
 			"enabled": false,
 		},
@@ -114,7 +118,11 @@
 		"show_branch_status_icon": true,
 	},
 	"agent": {
-		"threads_sidebar": {
+		"auto_compact": {
+   "threshold": "90%"
+  },
+  "play_sound_when_agent_done": "when_hidden",
+  "threads_sidebar": {
 			"position": "left",
 		},
 		"profiles": {},
@@ -123,7 +131,7 @@
 		"default_width": 320.0,
 		"flexible": true,
 		"default_height": 240.0,
-		"thinking_display": "auto",
+		"thinking_display": "always_collapsed",
 		"enable_feedback": false,
 		"expand_terminal_card": false,
 		"default_profile": "write",
@@ -179,7 +187,7 @@
 	"auto_indent_on_paste": true,
 	"linked_edits": true,
 	"use_on_type_format": true,
-	"show_edit_predictions": true,
+	"show_edit_predictions": false,
 	"hard_tabs": true,
 	"terminal": {
 		"keep_selection_on_copy": false,
@@ -288,7 +296,7 @@
 			"type": "registry",
 			"default_config_options": {
 				"effort": "default",
-				"mode": "build",
+				"mode": "plan",
 				"model": "opencode/deepseek-v4.1-flash-free",
 			},
 			"favorite_config_option_values": {
@@ -309,6 +317,7 @@
 		},
 	},
 	"edit_predictions": {
-		"provider": "copilot",
+		"allow_data_collection": "no",
+  "provider": "copilot",
 	},
 }
