@@ -1,0 +1,7 @@
+id = "cleanup-sessions"
+name = "Cleanup empty sessions"
+version = "1.0.0"
+contract = "1.23"
+description = "Removes untitled, never-started sessions left behind by ACP clients when OpenCode starts."
+app = "app.js"
+capabilities = ["server-write"]
