@@ -22,8 +22,8 @@
     { "action": "read", "resource": "*.p12", "effect": "deny" },
 
     { "action": "edit", "resource": "~/.config/opencode/*", "effect": "deny" },
-    { "action": "edit", "resource": "~/Documents/basics/opencode/opencode.json", "effect": "deny" },
-    { "action": "edit", "resource": "~/Documents/basics/opencode/opencode.jsonc", "effect": "deny" },
+    { "action": "edit", "resource": "~/Documents/basics/agents/opencode/opencode.json", "effect": "deny" },
+    { "action": "edit", "resource": "~/Documents/basics/agents/opencode/opencode.jsonc", "effect": "deny" },
     { "action": "edit", "resource": "*.env", "effect": "ask" },
     { "action": "edit", "resource": "*/.git/*", "effect": "deny" },
     { "action": "edit", "resource": "*/.ssh/*", "effect": "deny" },
@@ -56,6 +56,5 @@
         "command": ["codegraph", "serve", "--mcp"]
       }
     }
-  },
-  "skills": ["~/Documents/basics/opencode/skills"]
+  }
 }

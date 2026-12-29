@@ -17,6 +17,13 @@ files you changed, and commit with a short message in the imperative mood using
 
 ## Writing
 
+- Use British English consistently (for example -ise spellings unless a
+  journal mandates -ize, and British punctuation and usage).
+- Avoid AI-typical phrasing and inflated prose: no "delve", "leverage",
+  "crucial role", "seamless", filler openers, formulaic contrasts, tricolons
+  or summary closers. State the claim, number or mechanism directly. Do not
+  swap words mechanically: keep technical terms that are on generic lists
+  when they carry their precise meaning.
 - One paragraph per line. A blank line always ends a paragraph, so text wrapped
   with blank lines between its lines renders as one paragraph per line. Do not
   create that defect.
