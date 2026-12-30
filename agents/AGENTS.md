@@ -31,6 +31,13 @@ files you changed, and commit with a short message in the imperative mood using
   blank line inside. The safe form is one long line per paragraph.
 - Read a document rendered before committing it, not only as source.
 
+## Manuscript reviews and annotations
+
+- Review outputs (internal review, annotated PDF, journal review, corrections report, response letter) go in `rev/` next to the paper PDF, not in the paper folder itself.
+- Check whether `rev/` and the target file exist before writing. Create `rev/` if missing; never overwrite an existing file in it. If the target exists, stop and ask; with the user's agreement use `-v2`, `-v3`... suffixes.
+- Never modify the input PDF; an annotated copy is a new file in `rev/`.
+- Clean generated junk when the task ends: renders, probes and throwaway scripts. If a small work file (annotation specs, notes) will save work on the next iteration, keep it in one per-paper cache directory (for example `~/.cache/manuscript-review/<stem>-<hash>/`), tell the user where it is, and state that it will be deleted once the user confirms the result is validated; delete it when they do.
+
 ## Images in READMEs
 
 - A repository that is not a vault keeps README images in `.github/assets/`.

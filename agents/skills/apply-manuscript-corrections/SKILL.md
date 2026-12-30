@@ -5,7 +5,7 @@ description: Use when applying a supervisor's or reviewer's PDF annotations to a
 
 # Apply manuscript corrections
 
-Apply the annotations on an annotated PDF to the matching LaTeX sources, mark every edit with the paper's `changes` package, and write a report next to the annotated PDF. Never modify the original PDF.
+Apply the annotations on an annotated PDF to the matching LaTeX sources, mark every edit with the paper's `changes` package, and write a report in the paper's `rev/` folder. Never modify the original PDF.
 
 ## 1. Locate the inputs
 
@@ -16,10 +16,11 @@ Apply the annotations on an annotated PDF to the matching LaTeX sources, mark ev
 ## 2. Extract and read the annotations
 
 ```bash
-uv run --with pymupdf python3 scripts/extract_annotations.py "<annotated.pdf>" > /tmp/manuscript-annotations.json
+mkdir -p ~/.cache/manuscript-review/<stem>-<hash>
+uv run --with pymupdf python3 scripts/extract_annotations.py "<annotated.pdf>" > ~/.cache/manuscript-review/<stem>-<hash>/annotations.json
 ```
 
-Read the JSON. Annotations are `A1`, `A2`... in reading order and include `page`, `type`, `author`, `date`, `selected` (highlighted text), `comment`, `nearby` (line next to a note without selection) and `replies`. The comments may be in Spanish or English; quote them as written. Read the JSON, not the whole PDF. Do not modify the PDF; if a passage is unclear, render only that page with `pdftoppm -f N -l N -png -singlefile` and look at it.
+Write working files (annotation JSON, notes) to that one per-paper directory, not to the system temp directory. Read the JSON in slices (`jq` or a short Python filter); never `cat` it whole or the PDF. Annotations are `A1`, `A2`... in reading order and include `page`, `type`, `author`, `date`, `selected` (highlighted text), `comment`, `nearby` (line next to a note without selection) and `replies`. The comments may be in Spanish or English; quote them as written. Read the JSON, not the whole PDF. Do not modify the PDF; if a passage is unclear, render only that page cropped to the doubtful region (`pdftoppm -f N -l N -x X -y Y -W W -H H -r 110 -png -singlefile`) and look at it; never render pages to re-check what the extracted text already shows.
 
 ## 3. Map each annotation to the LaTeX source
 
@@ -48,7 +49,7 @@ From the document root run `latexmk -pdf MAIN.tex` (or the project's documented 
 
 ## 7. Report and commit
 
-Write the report in **Spanish** next to the annotated PDF: `<stem>-correcciones.md` (for example `rev/MAIN-correcciones.md`). Never overwrite an existing report without asking. Include:
+Write the report in **Spanish** in the paper's `rev/` folder: `rev/<stem>-correcciones.md`. Check whether `rev/` exists and create it if missing; never overwrite an existing report in `rev/` (stop and ask; with agreement use `-v2`, `-v3`...). Include:
 
 1. Input PDF, date and build result (PDF path, pages, warnings).
 2. Table of annotations: ID | page | comment (brief) | applied change | location `file:line`.
@@ -58,6 +59,10 @@ Write the report in **Spanish** next to the annotated PDF: `<stem>-correcciones.
 
 Then commit only the changed tracked source files (never build artefacts or the report in an ignored folder such as `rev/`; do not force ignored files). Imperative commit message; do not push unless asked.
 
+## Cleanup
+
+At the end of the task delete throwaway working files (renders, probes). Keep the per-paper work directory only if it saves real work on the next iteration; tell the user where it is and that it will be deleted once the result is validated, and delete it when they do. The extraction cache in `~/.cache/pdf-to-text` stays.
+
 ## Token discipline
 
-Use the extraction and locator scripts, read snippets instead of whole `.tex` files or the PDF, filter build logs, and summarise in the chat in a few lines. If there are unresolved doubts that block several edits, list them and ask the user before continuing.
+Use the extraction and locator scripts, read snippets instead of whole `.tex` files or the PDF, filter build logs, and summarise in the chat in a few lines. Keep a small `notes.md` in the work directory (decisions, doubts, applied IDs) so a context compaction does not force a full re-read. If there are unresolved doubts that block several edits, list them and ask the user before continuing.

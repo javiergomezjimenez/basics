@@ -26,13 +26,17 @@ It prints one JSON line: `out` (cached text file path), `pages`, `page_count`, `
 
 - Default `--ocr auto` runs OCR only on pages whose text layer is missing or garbled (empty, replacement characters, mostly non-text, or fragmented tokens).
 - Use `--ocr force` for a scanned PDF with a bad layer, and `--ocr never` when a text layer is known to be good.
-- OCR is 300 dpi Tesseract output: expect hyphenation and occasional character errors; verify doubtful passages against the page image. Render a single page only when needed:
+- OCR is 300 dpi Tesseract output: expect hyphenation and occasional character errors; verify doubtful passages against the page image.
 
-```bash
-pdftoppm -f 4 -l 4 -r 150 -png -singlefile "file.pdf" /tmp/page
-```
+## Visual checks (budget)
 
-Then read the PNG. Do not render the whole document. For two-column layouts, `-layout` keeps columns but reading order can interleave; check a page image when order matters.
+Every page image read stays in the conversation for all later turns and costs thousands of tokens, so images are the exception, not the way to read a PDF.
+
+- Render only when the finding depends on a value, figure, equation, table alignment or layout that the text does not settle. A clean text layer needs no image.
+- Render one page and crop the doubtful region: `pdftoppm -f 4 -l 4 -x X -y Y -W W -H H -r 110 -png -singlefile "file.pdf" out` (110-120 dpi for checking, 150 dpi maximum for reading). Never render the whole document.
+- Do not read the same page twice; use the earlier image or the text. Delay image reads until they are needed.
+- For two-column layouts, `-layout` keeps columns but reading order can interleave; check a page image only when order matters.
+- Keep temporary renders in one per-document directory and delete them when the task ends; the extraction cache in `~/.cache/pdf-to-text` stays. For long documents, keep a small `notes.md` with decisions and page references so a context compaction does not force a full re-read.
 
 ## Limits
 

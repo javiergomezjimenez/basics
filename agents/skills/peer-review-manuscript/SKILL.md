@@ -1,16 +1,17 @@
 ---
 name: Peer review manuscript
-description: Use when reviewing a manuscript PDF for a journal: writes a concise review in three sections (editor, authors, decision) as a text file next to the PDF.
+description: Use when reviewing a manuscript PDF for a journal: writes a concise review in three sections (editor, authors, decision) as a text file in rev/ next to the PDF.
 ---
 
 # Peer review manuscript
 
-Write a concise, clear, constructive referee report in British English as a `.txt` file next to the manuscript PDF. Never edit the PDF.
+Write a concise, clear, constructive referee report in British English as a `.txt` file in `rev/` next to the manuscript PDF. Never edit the PDF.
 
 ## Inputs and reading
 
 - Manuscript PDF: the path given; ask if missing. Optional editor's review form, target journal, or specific criteria: follow them when supplied.
-- Extract text first with the `pdf-to-text` skill (or `../pdf-to-text/scripts/pdf_text.py`). Read the abstract, introduction, methods, results, discussion and conclusions with `rg`/`sed` on the cached text; inspect figure and table captions and the values they report. Render a single page with `pdftoppm -f N -l N -png -singlefile` only when a figure or table needs visual checking.
+- Extract text first with the `pdf-to-text` skill (or `../pdf-to-text/scripts/pdf_text.py`). Read the abstract, introduction, methods, results, discussion and conclusions with `rg`/`sed` on the cached text; inspect figure and table captions and the values they report.
+- Images are a budget, not a reading method: render only when a figure or table value cannot be read from the text, crop the region at 110-120 dpi, read at most one or two images per review and never re-read a page. Delay image checks until needed, because every image stays in context for later turns.
 - Check the manuscript's own logic: consistency between claims and evidence, tables and text, numbers, units, definitions, references to figures/sections, missing baselines or validation. Do not judge against unverifiable external literature; if you suggest related work, describe the kind of study rather than inventing citations.
 - Record page (and line, only if the manuscript has line numbers) and section for every point you will mention.
 
@@ -38,4 +39,4 @@ Decision
 
 ## Output
 
-Save as `<pdf-stem>-review.txt` next to the input PDF; never overwrite an existing file without asking. Keep the report in English. In the chat, give a short Spanish summary: file path, recommendation and the main reasons. Do not paste the whole review into the conversation.
+Save as `rev/<pdf-stem>-review.txt` in `rev/` next to the input PDF. Check whether `rev/` exists and create it if missing; never overwrite an existing file in `rev/` (stop and ask; with agreement use `-v2`, `-v3`...). Keep the report in English. Keep any working notes or renders in one per-paper cache directory and delete them at the end of the task (see `AGENTS.md`). In the chat, give a short Spanish summary: file path, recommendation and the main reasons. Do not paste the whole review into the conversation.

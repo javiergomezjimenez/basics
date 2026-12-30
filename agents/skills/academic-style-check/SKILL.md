@@ -23,13 +23,14 @@ Audit English prose and, when asked, edit it. The goal is clear, precise, natura
 
    Useful options: `--context` (show the source line), `--format json`, `--max-sentence N`, `- ` for stdin. For `.tex` it masks comments, maths, commands, citation keys and URLs; for Markdown it masks code, comments, maths and links. It reports only candidates.
 2. **Read only what is needed.** Open the flagged lines with context (`sed -n`, `rg -n`) instead of the whole file. For structural issues (flow, passive overuse, paragraph logic, hedging, tricolons) read the requested section, not the entire manuscript.
-3. **Judge each candidate against the references.** Load only the relevant reference:
+3. **Judge each candidate against the references.** Load only the reference whose categories have candidate hits (for example `uk-spelling.md` when the scanner reports US spellings); do not load all three by default:
    - `references/ai-phrases.md` — AI-typical phrasing, inflated vocabulary, false-positive policy.
    - `references/uk-spelling.md` — British spelling, usage differences, what not to change.
    - `references/style-rules.md` — clarity, concision, voice, hedging, precision, register.
    Mark each as: safe correction, optional suggestion, or false positive (technical term, citation title, proper name, quoted text). Do not edit technical terms, citations, quotes, URLs, code, LaTeX keys/labels, numbers or units.
 4. **Report (audit mode).** Write findings in the user's language; originals and rewrites stay in English. Use a compact table: location (`file:line`) | original | issue | suggested British English rewrite. Separate **safe corrections** from **optional suggestions** and summarise repetitive mechanical hits (for example repeated US spellings) instead of listing every instance. Do not paste the whole document back.
 5. **Edit (only on request).** Apply the safe corrections and any optional suggestions the user approves. Keep meaning, technical precision and the author's voice; make the smallest edit that fixes the problem. Re-run the scanner on the edited text to confirm.
+   - **Be conservative in manuscript reviews and someone else's text:** mark or change only what is wrong (grammar, agreement, wrong word, spelling consistency) or what the user asked for; leave anything that can stay as it is. Optional style preferences go in the report as suggestions, not in the edited text or in PDF annotations.
    - In a LaTeX manuscript under revision, wrap edits in tracked changes with the paper's `changes` macros (see `apply-manuscript-corrections` for conventions and build); otherwise edit plainly when the user wants a clean version.
    - Never touch citation keys, labels, references, numbers, units, equations or verbatim quotations.
 6. **Our own English output.** Before delivering any English review, letter, response, report or suggestion list, run the scanner on the draft and fix AI-typical phrasing and US spellings. Check it silently; mention the check only if relevant.

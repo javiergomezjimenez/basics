@@ -5,7 +5,7 @@ description: Use when drafting a point-by-point response letter to reviewers and
 
 # Draft response to reviewers
 
-Write a clear, polite, evidence-based response letter in British English, with one numbered response per comment and exact locations of the changes in the revised manuscript. Save it next to the reference PDF.
+Write a clear, polite, evidence-based response letter in British English, with one numbered response per comment and exact locations of the changes in the revised manuscript. Save it in `rev/` next to the reference PDF.
 
 ## Inputs
 
@@ -54,4 +54,4 @@ Dear Editor,
 
 ## Output
 
-Default: `<reference-stem>-response-to-reviewers.md` next to the reference PDF (the decision letter if it is a PDF; otherwise the current manuscript PDF). Never overwrite without asking. If the journal requires plain text or Word, produce the requested format. In the chat, give a short Spanish summary: letter path, files changed, declared disagreements and open points.
+Default: `rev/<reference-stem>-response-to-reviewers.md` in `rev/` next to the reference PDF (the decision letter if it is a PDF; otherwise the current manuscript PDF). Check whether `rev/` exists and create it if missing; never overwrite an existing file in `rev/` (stop and ask; with agreement use `-v2`, `-v3`...). If the journal requires plain text or Word, produce the requested format. Keep any working files in one per-paper cache directory and delete them at the end of the task (see `AGENTS.md`). In the chat, give a short Spanish summary: letter path, files changed, declared disagreements and open points.
