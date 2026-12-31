@@ -15,6 +15,10 @@ Commit every change, including documentation and configuration. Stage only the
 files you changed, and commit with a short message in the imperative mood using
 `-m` (never open an editor). Do not push unless the user asks.
 
+## Basics and symlinks
+
+This repository is the source of truth for personal configuration. When you add or change anything here that must be active on this machine (agent instructions, skills, OpenCode, LaTeX, Zed), create or update the corresponding symlink in `$HOME` or `~/.config`; do not leave a separate copy outside this repository.
+
 ## Writing
 
 - Use British English consistently (for example -ise spellings unless a
