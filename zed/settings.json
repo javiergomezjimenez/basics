@@ -53,8 +53,8 @@
 		"code_actions": false,
 		"agent_review": true,
 		"selections_menu": false,
-		"quick_actions": true,
-		"breadcrumbs": true,
+		"quick_actions": false,
+		"breadcrumbs": false,
 	},
 	"relative_line_numbers": "disabled",
 	"collaboration_panel": {
@@ -172,7 +172,7 @@
 		"current_line_highlight": "all",
 		"thumb_border": "left_open",
 		"thumb": "always",
-		"show": "never",
+		"show": "always",
 	},
 	"scrollbar": {
 		"show": "never",
@@ -220,7 +220,7 @@
 	"tab_bar": {
 		"show_pinned_tabs_in_separate_row": false,
 		"show_tab_bar_buttons": false,
-		"show": false,
+		"show": true,
 		"show_nav_history_buttons": false,
 	},
 	"buffer_font_family": "Cascadia Code",
@@ -296,7 +296,7 @@
 			"type": "registry",
 			"default_config_options": {
 				"effort": "default",
-				"mode": "plan",
+				"mode": "build",
 				"model": "opencode/deepseek-v4.1-flash-free",
 			},
 			"favorite_config_option_values": {
